@@ -2,22 +2,36 @@
 this is a full-stack web application that lets you define your database table structure through a simple UI and instantly generates valid SQL statements using Google's Gemini AI.
 
 ## Tech Stack
-Layer     Technology
-Frontend  Angular
-Backend   Spring Boot (Java)
-AI        Google Gemini API
-Database  MySQL
+
+| Layer | Technology |
+|---|---|
+| Frontend | Angular |
+| Backend | Spring Boot (Java) |
+| AI | Google Gemini API |
+| Database | MySQL |
+
+---
 
 ## How It Works
-User fills the form — enters Gemini API key, SQL dialect, action, table name, and column definitions in GeneratorComponent.
-Prompt is built — buildPrompt() assembles the form data into a plain English instruction describing the desired SQL.
-Gemini API is called — GeminiService POSTs the prompt directly from the browser to the Gemini endpoint using the user's API key. The key is never stored on the backend.
-Response is parsed — the returned SQL is extracted from response.candidates[0].content.parts[0].text and stripped of any markdown formatting.
-SQL is displayed — the clean SQL string is bound to the Output section via Angular's data binding.
-Optionally saved — the user can save the result; the frontend calls the Spring Boot backend (localhost:8080), which validates the JWT token and persists the SQL to MySQL.
+
+1. **User fills the form** — enters Gemini API key, SQL dialect, action, table name, and column definitions in `GeneratorComponent`.
+
+2. **Prompt is built** — `buildPrompt()` assembles the form data into a plain English instruction describing the desired SQL.
+
+3. **Gemini API is called** — `GeminiService` POSTs the prompt directly from the browser to the Gemini endpoint using the user's API key. The key is never stored on the backend.
+
+4. **Response is parsed** — the returned SQL is extracted from `response.candidates[0].content.parts[0].text` and stripped of any markdown formatting.
+
+5. **SQL is displayed** — the clean SQL string is bound to the Output section via Angular's data binding.
+
+6. **Optionally saved** — the user can save the result; the frontend calls the Spring Boot backend (`localhost:8080`), which validates the JWT token and persists the SQL to MySQL.
+
+---
 
 ## Project Structure
-SQLcraft/
+
+```
+queryforge/
 ├── frontend/                  # Angular app
 │   └── src/app/
 │       ├── generator/         # Main SQL generation form + logic
@@ -30,12 +44,18 @@ SQLcraft/
         ├── controller/        # REST API endpoints
         ├── service/           # Business logic
         └── repository/        # Database access (JPA)
+```
+
+---
 
 
 ## Environment Notes
-The Gemini API key is entered by the user at runtime — no .env file needed for AI functionality.
-The free tier of the Gemini API allows 15 requests per minute. If you hit a 429 Too Many Requests error, wait a minute and try again.
-Recommended model: gemini-2.5-flash
+
+- The Gemini API key is entered by the user at runtime — no `.env` file needed for AI functionality.
+- The free tier of the Gemini API allows **15 requests per minute**. If you hit a `429 Too Many Requests` error, wait a minute and try again.
+- Recommended model: `gemini-2.5-flash`
+
+---
 
 ## Snapshots of the application
 <img width="303" height="347" alt="Screenshot 2026-05-14 115353" src="https://github.com/user-attachments/assets/5222896c-0f9f-4014-a060-41f41f7fb995" />
