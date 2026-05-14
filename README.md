@@ -59,12 +59,12 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 
 ## Snapshots of the application
-<img width="303" height="347" alt="image" src="https://github.com/user-attachments/assets/67f536a1-66a7-49d2-954c-c9516136ba1f" />
-<img width="303" height="347" alt="image" src="https://github.com/user-attachments/assets/9894e963-6fa3-48f6-8415-d3f6bf13433b" />
-<img width="303" height="347" alt="image" src="https://github.com/user-attachments/assets/6d3591fb-4fe9-427f-99dc-4887e6abb373" />
-<img width="303" height="347" alt="image" src="https://github.com/user-attachments/assets/96220297-ede2-45cf-9e18-95a9a6419705" />
-<img width="303" height="347" alt="image" src="https://github.com/user-attachments/assets/e4a801db-c165-42f5-8432-1bb14bea6259" />
-<img width="303" height="347" alt="image" src="https://github.com/user-attachments/assets/ec02ff4e-71a1-44f3-a057-fa43bc3af18f" />
+<img width="350" height="380" alt="image" src="https://github.com/user-attachments/assets/67f536a1-66a7-49d2-954c-c9516136ba1f" />
+<img width="350" height="380" alt="image" src="https://github.com/user-attachments/assets/9894e963-6fa3-48f6-8415-d3f6bf13433b" />
+<img width="350" height="380" alt="image" src="https://github.com/user-attachments/assets/6d3591fb-4fe9-427f-99dc-4887e6abb373" />
+<img width="350" height="380" alt="image" src="https://github.com/user-attachments/assets/96220297-ede2-45cf-9e18-95a9a6419705" />
+<img width="350" height="380" alt="image" src="https://github.com/user-attachments/assets/e4a801db-c165-42f5-8432-1bb14bea6259" />
+<img width="350" height="380" alt="image" src="https://github.com/user-attachments/assets/ec02ff4e-71a1-44f3-a057-fa43bc3af18f" />
 
 
 
