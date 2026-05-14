@@ -31,7 +31,7 @@ this is a full-stack web application that lets you define your database table st
 ## Project Structure
 
 ```
-queryforge/
+SQLcraft/
 ├── frontend/                  # Angular app
 │   └── src/app/
 │       ├── generator/         # Main SQL generation form + logic
