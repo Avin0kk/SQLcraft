@@ -1,0 +1,46 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>{{ isRegisterMode ? 'Create Account' : 'Welcome Back' }}</h2>
+    <p class="subtitle">{{ isRegisterMode ? 'Join the SQL Generator community' : 'Login to manage your tables' }}</p>
+    
+    <div class="input-group">
+      <label for="username">Username</label>
+      <input 
+        type="text" 
+        id="username" 
+        [(ngModel)]="username" 
+        placeholder="Enter username"
+      />
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input 
+        type="password" 
+        id="password" 
+        [(ngModel)]="password" 
+        (keyup.enter)="onSubmit()"
+        placeholder="Enter password"
+      />
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <button (click)="onSubmit()" class="login-btn">
+      {{ isRegisterMode ? 'Register' : 'Login' }}
+    </button>
+
+    <div class="toggle-mode">
+      {{ isRegisterMode ? 'Already have an account?' : 'Don\'t have an account?' }}
+      <a href="javascript:void(0)" (click)="toggleMode()">
+        {{ isRegisterMode ? 'Login' : 'Register' }}
+      </a>
+    </div>
+  </div>
+</div>

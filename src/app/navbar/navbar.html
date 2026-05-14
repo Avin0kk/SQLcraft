@@ -1,0 +1,20 @@
+<nav class="navbar" *ngIf="authService.isLoggedIn()">
+  <div class="navbar-brand">
+    <div class="logo-icon">SQL</div>
+    <span class="brand-text">SQL Generator</span>
+  </div>
+
+  <div class="navbar-menu">
+    <div class="dropdown">
+      <button class="dropbtn" (click)="fetchTables()">My Tables ▼</button>
+      <div class="dropdown-content">
+        <a *ngIf="tables.length === 0" class="empty-state">No tables created yet</a>
+        <a *ngFor="let table of tables" href="javascript:void(0)">{{ table }}</a>
+      </div>
+    </div>
+    <button class="theme-toggle" (click)="toggleTheme()" [title]="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+      {{ isDarkMode ? '☀️' : '🌙' }}
+    </button>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+</nav>

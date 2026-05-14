@@ -1,0 +1,142 @@
+<div class="app-container">
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">SQL</div>
+      <h1>SQL Generator <span>AI</span></h1>
+    </div>
+    <p>Define your table structure and let Gemini AI write the SQL for you.</p>
+  </header>
+
+  <main>
+    <div class="card form-card">
+      <h2>1. Configuration</h2>
+      <form [formGroup]="tableForm" (ngSubmit)="onSubmit()">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="apiKey">Google Gemini API Key</label>
+            <input type="password" id="apiKey" formControlName="apiKey" placeholder="AIzaSy...">
+            <small class="error-text" *ngIf="tableForm.get('apiKey')?.invalid && tableForm.get('apiKey')?.touched">
+              API Key is required to use the AI generator.
+            </small>
+          </div>
+          
+          <div class="form-group">
+            <label for="dialect">SQL Dialect</label>
+            <select id="dialect" formControlName="dialect">
+              <option *ngFor="let dialect of dialects" [value]="dialect">{{ dialect }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="actionType">Action</label>
+            <select id="actionType" formControlName="actionType">
+              <option *ngFor="let action of actionTypes" [value]="action">{{ action }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tableName">Table Name</label>
+            <input type="text" id="tableName" formControlName="tableName" placeholder="e.g. users">
+            <small class="error-text" *ngIf="tableForm.get('tableName')?.invalid && tableForm.get('tableName')?.touched">
+              Table Name is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="instruction-section" *ngIf="!isCreateAction()" style="margin-bottom: 1.5rem;">
+          <div class="form-group">
+            <label for="instruction">Instruction</label>
+            <input type="text" id="instruction" formControlName="instruction" [placeholder]="getInstructionPlaceholder()">
+          </div>
+        </div>
+
+        <div class="columns-section" *ngIf="isCreateAction()">
+          <div class="columns-header">
+            <h3>Columns</h3>
+            <button type="button" class="btn-secondary btn-sm" (click)="addColumn()">+ Add Column</button>
+          </div>
+
+          <div formArrayName="columns" class="column-list">
+            <div class="column-row" *ngFor="let col of columns.controls; let i=index" [formGroupName]="i">
+              <div class="col-num">{{ i + 1 }}</div>
+              
+              <div class="col-inputs">
+                <div class="input-group">
+                  <input type="text" formControlName="name" placeholder="Column Name">
+                </div>
+                
+                <div class="input-group type-group">
+                  <select formControlName="type">
+                    <option *ngFor="let type of dataTypes" [value]="type">{{ type }}</option>
+                  </select>
+                  <input type="text" formControlName="length" placeholder="Size (e.g. 255)" class="size-input">
+                </div>
+                
+                <div class="input-group constraints-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" formControlName="primaryKey"> PK
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" formControlName="notNull"> Not Null
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" formControlName="unique"> Unique
+                  </label>
+                </div>
+              </div>
+
+              <button type="button" class="btn-icon btn-remove" (click)="removeColumn(i)" *ngIf="columns.length > 1" title="Remove Column">
+                &times;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary btn-large" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Generate SQL</span>
+            <span *ngIf="isLoading" class="spinner"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card result-card" *ngIf="generatedSql || error || isLoading">
+      <h2>2. Output</h2>
+      
+      <div class="loading-state" *ngIf="isLoading">
+        <div class="spinner-large"></div>
+        <p>AI is generating your SQL...</p>
+      </div>
+
+      <div class="error-state" *ngIf="error">
+        <p>{{ error }}</p>
+      </div>
+
+      <div class="success-state" *ngIf="generatedSql && !isLoading">
+        <div class="code-header">
+          <span>SQL</span>
+        </div>
+        <pre><code class="sql-code">{{ generatedSql }}</code></pre>
+        
+        <div class="execution-section" style="margin-top: 1.5rem;">
+          <button (click)="onExecuteLocalDb()" class="btn-primary" [disabled]="isExecuting" style="background-color: #10b981;">
+            <span *ngIf="!isExecuting">Execute in Local DB</span>
+            <span *ngIf="isExecuting" class="spinner"></span>
+          </button>
+          
+          <div *ngIf="executionResult" class="success-message" style="color: #10b981; margin-top: 1rem; padding: 1rem; background: rgba(16,185,129,0.1); border-radius: 8px;">
+            {{ executionResult }}
+          </div>
+          
+          <div *ngIf="executionError" class="error-message" style="color: #ef4444; margin-top: 1rem; padding: 1rem; background: rgba(239,68,68,0.1); border-radius: 8px;">
+            {{ executionError }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
